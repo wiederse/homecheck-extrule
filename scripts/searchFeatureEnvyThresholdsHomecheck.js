@@ -11,6 +11,8 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { name, version } = require('../package.json');
+const ruleArchive = name + '-' + version + '.tgz';
 const { spawnSync } = require('node:child_process');
 const {
   compareRepo,
@@ -239,7 +241,7 @@ function main() {
   const runnerPath = path.resolve(cwd, args.runnerPath || './node_modules/homecheck/lib/run.js');
   const issuesReportPath = path.resolve(cwd, args.issuesReportPath || './report/issuesReport.json');
   const npmCacheDir = path.resolve(cwd, args.npmCacheDir || './report/.npm-cache');
-  const packagePath = path.resolve(cwd, args.packagePath || './extrulesproject-1.0.0.tgz');
+  const packagePath = path.resolve(cwd, args.packagePath || ruleArchive);
   const timeoutMs = Number(args.timeoutMs || 30 * 60 * 1000);
   const repos = (args.includeRepos ? args.includeRepos.split(',') : DEFAULT_REPOS).filter(Boolean);
   const atfdValues = parseNumberList(args.atfdValues, [3, 4, 5]);

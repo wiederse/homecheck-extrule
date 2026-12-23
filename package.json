@@ -1,6 +1,6 @@
 {
     "name": "extrulesproject",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "ArkTS code check custom rules based on homecheck framework",
     "main": "lib/index.js",
     "scripts": {

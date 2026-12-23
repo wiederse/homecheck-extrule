@@ -3,6 +3,8 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { name, version } = require('../package.json');
+const ruleArchive = name + '-' + version + '.tgz';
 const { spawn } = require('node:child_process');
 const { buildDashboardHtml, startDashboardServer } = require('./perfDashboard');
 const { filterIssuesReportFile } = require('./outOfScopeIssueFilter');
@@ -492,7 +494,7 @@ function buildMultiRuleConfig(baseConfig, rules, packagePath, repoPath) {
     : [];
   const baseRuleSet = baseExtRuleSet[0] || {
     ruleSetName: 'extrulesproject',
-    packagePath: packagePath || path.resolve(process.cwd(), 'extrulesproject-1.0.0.tgz'),
+    packagePath: packagePath || path.resolve(process.cwd(), ruleArchive),
   };
   const resolvedPackagePath = packagePath || baseRuleSet.packagePath;
   const extRules = {};
@@ -628,7 +630,7 @@ async function runRepositoryScan(context) {
     filterOutOfScope = true,
     selectedFiles,
   } = context;
-  const resolvedPackagePath = packagePath || path.resolve(cwd, 'extrulesproject-1.0.0.tgz');
+  const resolvedPackagePath = packagePath || path.resolve(cwd, ruleArchive);
   const resolvedArkCheckPath = arkCheckPath || path.dirname(path.dirname(runnerPath));
   const shouldCollectPerf = perfEnabled !== false;
 
@@ -1075,7 +1077,7 @@ async function main() {
   const baseRuleConfigPath = args.baseRuleConfig
     ? path.resolve(cwd, args.baseRuleConfig)
     : path.join(projectRoot, 'config', 'ruleConfig.json');
-  const packagePath = path.join(projectRoot, 'extrulesproject-1.0.0.tgz');
+  const packagePath = path.join(projectRoot, ruleArchive);
   const npmCacheDir = path.resolve(cwd, args.npmCacheDir || './report/.npm-cache');
   const timeoutMs = args.timeoutMs ? Number(args.timeoutMs) : 60 * 60 * 1000;
   const nodeMaxOldSpaceMB = args.nodeMaxOldSpaceMB ? Number(args.nodeMaxOldSpaceMB) : 8192;

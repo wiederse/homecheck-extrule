@@ -77,7 +77,7 @@ ruleConfig.json 示例：
   "extRuleSet": [
     {
       "ruleSetName": "extrulesproject",
-      "packagePath": "path/to/extrulesproject-1.0.0.tgz",
+      "packagePath": "path/to/extrulesproject-1.0.1.tgz",
       "extRules": {
         "@extrulesproject/code-clone-fragment-check": 3
       }
@@ -120,7 +120,7 @@ npm run scan:files -- --perf=false --f1=false --dashboard=false --files=src/main
 npm pack
 ```
 
-该命令会把当前扩展规则项目打包为根目录下的 `extrulesproject-1.0.0.tgz`。只修改扫描仓库、数据集或配置文件时不需要重复执行。
+该命令会把当前扩展规则项目打包为根目录下的 `extrulesproject-1.0.1.tgz`。只修改扫描仓库、数据集或配置文件时不需要重复执行。
 
 ### 批量评测配置
 

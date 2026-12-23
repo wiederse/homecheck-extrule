@@ -21,7 +21,7 @@
   "extRuleSet": [
     {
       "ruleSetName": "extrulesproject",
-      "packagePath": "./extrulesproject-1.0.0.tgz",
+      "packagePath": "./extrulesproject-1.0.1.tgz",
       "extRules": {
         "@extrulesproject/code-clone-fragment-check": 2,
         "@extrulesproject/feature-envy-check": 2,

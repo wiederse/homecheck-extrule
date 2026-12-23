@@ -180,13 +180,21 @@ describe('gitcodeArktsPerfTest helpers', () => {
         ]);
     });
 
+    it('uses the current rule archive in the scan defaults and checked-in config', () => {
+        const pkg = require('../../package.json');
+        const config = require('../../config/ruleConfig.json');
+        const archive = pkg.name + '-' + pkg.version + '.tgz';
+        expect(config.extRuleSet[0].packagePath).toBe('./' + archive);
+        expect(buildMultiRuleConfig({}, []).extRuleSet[0].packagePath).toBe(path.resolve(archive));
+    });
+
     it('builds one rule config containing every selected smell rule', () => {
         const baseConfig = {
             files: ['**/*.ets'],
             ignore: ['**/node_modules/**/*'],
             extRuleSet: [{
                 ruleSetName: 'extrulesproject',
-                packagePath: '/tmp/extrulesproject-1.0.0.tgz',
+                packagePath: '/tmp/custom-rules.tgz',
                 extRules: {
                     '@extrulesproject/long-method-check': 2,
                     '@extrulesproject/feature-envy-check': 2,
